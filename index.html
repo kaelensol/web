@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaelen Sol </title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display untuk sentuhan artistik -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+    <!-- Konfigurasi Tema & Palet Warna Khas Kaelen Sol -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        espresso: '#242127',
+                        goldbrown: '#D94A43',
+                        offwhite: '#F4F1F2',
+                        brightblue: '#287FA1',
+                        graybrown: '#756D73',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -10px rgba(36, 33, 39, 0.16)',
+                        'glow-blue': '0 8px 25px -5px rgba(40, 127, 161, 0.42)',
+                        'glow-gold': '0 8px 25px -5px rgba(217, 74, 67, 0.38)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="font-sans antialiased selection:bg-goldbrown selection:text-white">
+
+    <!-- ==================== NAVBAR (STICKY GLASSMORPHISM) ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo Kaelen Sol -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <img 
+                        src="https://res.cloudinary.com/qv0dumsh/image/upload/f_auto,q_auto/logo_kaelen_sol" 
+                        alt="Logo Kaelen Sol" 
+                        class="h-11 w-auto object-contain rounded-lg transition-transform duration-300 group-hover:scale-105"
+                        onerror="this.onerror=null; this.src='https://placehold.co/120x48/3B3332/D8D5D8?text=Kaelen+Sol';"
+                    >
+                    <span class="font-serif font-bold text-xl tracking-wide text-espresso hidden sm:inline">Kaelen Sol</span>
+                </a>
+
+                <!-- Navigasi Desktop -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-espresso/85">
+                    <a href="#profil" class="hover:text-goldbrown transition-colors">Profil</a>
+                    <a href="#karakter" class="hover:text-goldbrown transition-colors">Karakter</a>
+                    <a href="#konten" class="hover:text-goldbrown transition-colors">Konten</a>
+                    <a href="#sosial" class="hover:text-goldbrown transition-colors">Sosial</a>
+                    <a href="#donasi" class="hover:text-goldbrown transition-colors">Donasi</a>
+                </nav>
+
+                <!-- Tombol CTA Live YouTube & Menu Mobile -->
+                <div class="flex items-center gap-3">
+                    <a 
+                        href="https://www.youtube.com/@Kaelen_Sol/featured" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 bg-brightblue hover:bg-blue-600 text-white text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-full shadow-glow-blue transition-all duration-300 hover:-translate-y-0.5"
+                    >
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-white"></span>
+                        </span>
+                        <span>Tonton Live</span>
+                    </a>
+
+                    <!-- Tombol Hamburger Mobile -->
+                    <button 
+                        id="mobile-menu-btn" 
+                        aria-label="Buka Menu Navigasi"
+                        class="md:hidden p-2 rounded-xl text-espresso hover:bg-espresso/10 transition-colors"
+                    >
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-offwhite/95 backdrop-blur-lg border-t border-graybrown/20 px-4 py-4 space-y-2 shadow-soft">
+            <a href="#profil" class="block px-4 py-2.5 rounded-xl text-espresso font-medium hover:bg-goldbrown/15 transition-colors">Profil</a>
+            <a href="#karakter" class="block px-4 py-2.5 rounded-xl text-espresso font-medium hover:bg-goldbrown/15 transition-colors">Karakter</a>
+            <a href="#konten" class="block px-4 py-2.5 rounded-xl text-espresso font-medium hover:bg-goldbrown/15 transition-colors">Konten</a>
+            <a href="#sosial" class="block px-4 py-2.5 rounded-xl text-espresso font-medium hover:bg-goldbrown/15 transition-colors">Sosial</a>
+            <a href="#donasi" class="block px-4 py-2.5 rounded-xl text-espresso font-medium hover:bg-goldbrown/15 transition-colors">Donasi</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="beranda" class="relative min-h-screen flex items-center pt-28 pb-16 overflow-hidden">
+        <!-- Aksen Dekoratif Latar Studio Seni -->
+        <div class="absolute top-24 -left-24 w-72 h-72 bg-goldbrown/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-12 -right-24 w-96 h-96 bg-brightblue/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Kolom Kiri: Tipografi, Logo, & CTA -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-espresso/5 border border-graybrown/30 text-espresso text-xs sm:text-sm font-medium tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-goldbrown"></span>
+                        <span>VTuber Indonesia • Mahasiswa Seniman</span>
+                    </div>
+
+                    <div class="flex justify-center lg:justify-start">
+                        <img 
+                            src="https://res.cloudinary.com/qv0dumsh/image/upload/f_auto,q_auto/logo_kaelen_sol" 
+                            alt="Logo Utama Kaelen Sol" 
+                            class="h-20 sm:h-28 w-auto object-contain drop-shadow-md"
+                            onerror="this.onerror=null; this.src='https://placehold.co/320x110/3B3332/D8D5D8?text=Logo+Kaelen+Sol';"
+                        >
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-6xl font-bold text-espresso leading-tight">
+                        Kaelen Sol
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-graybrown max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Selamat datang di studio kecilku! Tempat di mana sketsa, obrolan santai, alunan lagu, dan keseruan bermain game berkumpul dalam satu suasana yang hangat.
+                    </p>
+
+                    <!-- Tombol CTA Hero -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a 
+                            href="https://www.youtube.com/@Kaelen_Sol/featured" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-brightblue hover:bg-blue-600 text-white font-semibold px-7 py-3.5 rounded-full shadow-glow-blue transition-all duration-300 hover:-translate-y-1"
+                        >
+                            <!-- Ikon YouTube -->
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                            </svg>
+                            <span>Tonton Live di YouTube</span>
+                        </a>
+                        <a 
+                            href="#profil" 
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-espresso hover:bg-espresso/90 text-offwhite font-medium px-7 py-3.5 rounded-full shadow-soft transition-all duration-300 hover:-translate-y-1"
+                        >
+                            <span>Jelajahi Profil</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Ilustrasi Utama Kaelen Sol -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-sm sm:max-w-md animate-float">
+                        <!-- Bingkai Artistik Belakang -->
+                        <div class="absolute inset-0 bg-gradient-to-tr from-goldbrown/40 to-brightblue/30 rounded-3xl transform rotate-3 scale-105 blur-[1px]"></div>
+                        <div class="relative bg-white/40 backdrop-blur-sm border border-white/60 p-3 rounded-3xl shadow-soft overflow-hidden">
+                            <img 
+                                src="https://res.cloudinary.com/qv0dumsh/image/upload/f_auto,q_auto/kaelen_sol" 
+                                alt="Ilustrasi Kaelen Sol" 
+                                class="w-full h-[420px] sm:h-[480px] object-cover object-top rounded-2xl"
+                                onerror="this.onerror=null; this.src='https://placehold.co/450x550/3B3332/D8D5D8?text=Kaelen+Sol';"
+                            >
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BAGIAN 1: PROFIL ==================== -->
+    <section id="profil" class="py-20 sm:py-28 bg-espresso text-offwhite relative overflow-hidden">
+        <!-- Aksen Garis Halus -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center reveal">
+                <!-- Kiri: Teks Profil -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 text-goldbrown font-semibold text-sm tracking-widest uppercase">
+                        <span class="w-8 h-[2px] bg-goldbrown"></span>
+                        <span>Profil</span>
+                    </div>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white">
+                        Mengenal Lebih Dekat Kaelen Sol
+                    </h2>
+
+                    <!-- Catatan Developer: Anda dapat mengedit teks paragraf profil di bawah ini kapan saja -->
+                    <div class="bg-white/5 border border-graybrown/40 rounded-3xl p-6 sm:p-8 backdrop-blur-sm">
+                        <p class="text-offwhite/90 text-base sm:text-lg leading-relaxed break-words">
+                            Kaelen Sol adalah VTuber independen asal Indonesia dan mahasiswa seniman yang mengajakmu singgah di studio kecilnya. Di sini, ia berbagi cerita seputar kuliah seni, menggambar, bernyanyi, bermain game, dan obrolan santai bersama penonton.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <span class="px-4 py-1.5 rounded-full bg-goldbrown/20 border border-goldbrown/40 text-goldbrown text-sm font-medium">Mahasiswa Seniman</span>
+                        <span class="px-4 py-1.5 rounded-full bg-brightblue/20 border border-brightblue/40 text-brightblue text-sm font-medium">VTuber Indonesia</span>
+                        <span class="px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-offwhite text-sm font-medium">Kreator Konten</span>
+                    </div>
+                </div>
+
+                <!-- Kanan: Gambar Kaelen Sol -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md group">
+                        <div class="absolute -inset-2 bg-gradient-to-br from-goldbrown to-brightblue rounded-3xl opacity-30 blur-md group-hover:opacity-50 transition-opacity duration-500"></div>
+                        <div class="relative rounded-3xl overflow-hidden border-2 border-goldbrown/40 shadow-2xl">
+                            <img 
+                                src="https://res.cloudinary.com/qv0dumsh/image/upload/f_auto,q_auto/kaelen_sol" 
+                                alt="Profil Kaelen Sol" 
+                                class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
+                                onerror="this.onerror=null; this.src='https://placehold.co/500x600/7A6862/D8D5D8?text=Kaelen+Sol';"
+                            >
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BAGIAN 2: DESKRIPSI KARAKTER ==================== -->
+    <section id="karakter" class="py-20 sm:py-28 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <div class="inline-flex items-center gap-2 text-goldbrown font-semibold text-sm tracking-widest uppercase mb-3">
+                    <span class="w-8 h-[2px] bg-goldbrown"></span>
+                    <span> Deskripsi Karakter</span>
+                    <span class="w-8 h-[2px] bg-goldbrown"></span>
+                </div>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-espresso">Biodata &amp; Detail Karakter</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start reveal">
+                <!-- Kolom Kiri: Kartu Grid Informasi Karakter -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Grid Identitas Dasar -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-white/60 border border-graybrown/25 rounded-2xl p-5 shadow-soft hover:border-goldbrown/60 transition-colors">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-graybrown mb-1">Nama Lengkap</p>
+                            <p class="text-lg font-bold text-espresso">Kaelen Sol</p>
+                        </div>
+                        <div class="bg-white/60 border border-graybrown/25 rounded-2xl p-5 shadow-soft hover:border-goldbrown/60 transition-colors">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-graybrown mb-1">Nama Panggilan</p>
+                            <p class="text-lg font-bold text-espresso">Elen, Sol, Dedek</p>
+                        </div>
+                        <div class="bg-white/60 border border-graybrown/25 rounded-2xl p-5 shadow-soft hover:border-goldbrown/60 transition-colors">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-graybrown mb-1">Peran</p>
+                            <p class="text-lg font-bold text-espresso">Mahasiswa Seniman</p>
+                        </div>
+                        <div class="bg-white/60 border border-graybrown/25 rounded-2xl p-5 shadow-soft hover:border-goldbrown/60 transition-colors">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-graybrown mb-1">Umur</p>
+                            <p class="text-lg font-bold text-espresso">20 Tahun</p>
+                        </div>
+                        <div class="bg-white/60 border border-graybrown/25 rounded-2xl p-5 shadow-soft hover:border-goldbrown/60 transition-colors">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-graybrown mb-1">Tinggi Badan</p>
+                            <p class="text-lg font-bold text-espresso">168 cm</p>
+                        </div>
+                        <div class="bg-white/60 border border-graybrown/25 rounded-2xl p-5 shadow-soft hover:border-goldbrown/60 transition-colors">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-graybrown mb-1">Ulang Tahun</p>
+                            <p class="text-lg font-bold text-espresso">29 September</p>
+                        </div>
+                        <div class="bg-white/60 border border-graybrown/25 rounded-2xl p-5 shadow-soft hover:border-goldbrown/60 transition-colors">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-graybrown mb-1">Warna Khas</p>
+                            <div class="flex items-center gap-3 mt-1">
+                                <span class="w-6 h-6 rounded-full bg-espresso border-2 border-white shadow-sm"></span>
+                                <span class="text-lg font-bold text-espresso">Espresso (#3B3332)</span>
+                            </div>
+                        </div>
+                        <div class="bg-white/60 border border-graybrown/25 rounded-2xl p-5 shadow-soft hover:border-goldbrown/60 transition-colors">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-graybrown mb-1">Bahasa</p>
+                            <p class="text-lg font-bold text-espresso">Indonesia, Jawa, Inggris</p>
+                        </div>
+                    </div>
+
+                    <!-- Kesukaan -->
+                    <div class="bg-white/70 border border-goldbrown/30 rounded-2xl p-6 shadow-soft">
+                        <h3 class="text-lg font-bold text-espresso flex items-center gap-2 mb-4">
+                            <span class="w-3 h-3 rounded-full bg-goldbrown"></span>
+                            <span>Kesukaan</span>
+                        </h3>
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm sm:text-base text-espresso/90">
+                            <li class="flex items-start gap-2"><span class="text-goldbrown font-bold">•</span> <span><strong>Makanan:</strong> Rendang, Nasi Krawu, Rawon</span></li>
+                            <li class="flex items-start gap-2"><span class="text-goldbrown font-bold">•</span> <span>Menggambar</span></li>
+                            <li class="flex items-start gap-2"><span class="text-goldbrown font-bold">•</span> <span>Mainan kucing</span></li>
+                            <li class="flex items-start gap-2"><span class="text-goldbrown font-bold">•</span> <span>Komedi</span></li>
+                            <li class="flex items-start gap-2"><span class="text-goldbrown font-bold">•</span> <span>Game</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Tidak Disukai -->
+                    <div class="bg-white/70 border border-graybrown/35 rounded-2xl p-6 shadow-soft">
+                        <h3 class="text-lg font-bold text-espresso flex items-center gap-2 mb-4">
+                            <span class="w-3 h-3 rounded-full bg-graybrown"></span>
+                            <span>Tidak Disukai</span>
+                        </h3>
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm sm:text-base text-espresso/90">
+                            <li class="flex items-start gap-2"><span class="text-graybrown font-bold">×</span> <span>Makanan yang berhubungan dengan sambal</span></li>
+                            <li class="flex items-start gap-2"><span class="text-graybrown font-bold">×</span> <span>Suara besi yang digesek</span></li>
+                            <li class="flex items-start gap-2"><span class="text-graybrown font-bold">×</span> <span>Mati listrik</span></li>
+                            <li class="flex items-start gap-2"><span class="text-graybrown font-bold">×</span> <span>Horor</span></li>
+                            <li class="flex items-start gap-2"><span class="text-graybrown font-bold">×</span> <span>Panas</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Gambar Rasio 9:16 -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="w-full max-w-[340px] sm:max-w-[360px] rounded-3xl overflow-hidden shadow-2xl border-4 border-white/70 bg-espresso/5 group">
+                        <img 
+                            src="https://res.cloudinary.com/qv0dumsh/image/upload/f_auto,q_auto/kaelen_sol" 
+                            alt="Visual Karakter Kaelen Sol 9:16" 
+                            class="w-full aspect-[9/16] object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                            onerror="this.onerror=null; this.src='https://placehold.co/360x640/3B3332/D8D5D8?text=Kaelen+Sol+9%3A16';"
+                        >
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BAGIAN 3: KONTEN YANG DIBAWAKAN ==================== -->
+    <section id="konten" class="py-20 sm:py-28 bg-white/35 border-y border-graybrown/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <div class="inline-flex items-center gap-2 text-goldbrown font-semibold text-sm tracking-widest uppercase mb-3">
+                    <span class="w-8 h-[2px] bg-goldbrown"></span>
+                    <span>Konten</span>
+                    <span class="w-8 h-[2px] bg-goldbrown"></span>
+                </div>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-espresso">Konten yang Dibawakan</h2>
+                <p class="text-graybrown mt-3 text-base sm:text-lg">
+                    Temukan berbagai keseruan siaran langsung Kaelen Sol di channel YouTube.
+                </p>
+            </div>
+
+            <!-- 3 Kartu Konten Interaktif -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal">
+                <!-- Freetalk -->
+                <div class="group bg-white/80 rounded-3xl p-8 border border-graybrown/20 shadow-soft hover:-translate-y-2 hover:border-goldbrown/60 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-espresso text-goldbrown flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-espresso mb-3">Freetalk</h3>
+                    <p class="text-graybrown leading-relaxed text-sm sm:text-base">
+                        Obrolan santai seputar kehidupan kuliah seni, cerita random sehari-hari, candaan receh, dan interaksi akrab bersama penonton.
+                    </p>
+                </div>
+
+                <!-- Singing -->
+                <div class="group bg-white/80 rounded-3xl p-8 border border-graybrown/20 shadow-soft hover:-translate-y-2 hover:border-goldbrown/60 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-goldbrown text-white flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-espresso mb-3">Singing</h3>
+                    <p class="text-graybrown leading-relaxed text-sm sm:text-base">
+                        Sesi karaoke hangat dan cover lagu pilihan untuk menemani waktu istirahat maupun begadang mengerjakan tugas.
+                    </p>
+                </div>
+
+                <!-- Gaming -->
+                <div class="group bg-white/80 rounded-3xl p-8 border border-graybrown/20 shadow-soft hover:-translate-y-2 hover:border-brightblue/60 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-brightblue text-white flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-espresso mb-3">Gaming</h3>
+                    <p class="text-graybrown leading-relaxed text-sm sm:text-base">
+                        Momen seru bermain berbagai judul game favorit — tentunya selain game horor! Penuh tawa dan reaksi spontan.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Ajakan Menonton Live Stream -->
+            <div class="text-center mt-14 reveal">
+                <a 
+                    href="https://www.youtube.com/@Kaelen_Sol/featured" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-3 bg-brightblue hover:bg-blue-600 text-white font-semibold px-8 py-4 rounded-full shadow-glow-blue transition-all duration-300 hover:-translate-y-1"
+                >
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                    </svg>
+                    <span>Kunjungi &amp; Tonton Live di YouTube</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BAGIAN 4: MEDIA SOSIAL ==================== -->
+    <section id="sosial" class="py-20 sm:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <div class="inline-flex items-center gap-2 text-goldbrown font-semibold text-sm tracking-widest uppercase mb-3">
+                    <span class="w-8 h-[2px] bg-goldbrown"></span>
+                    <span>Media Sosial</span>
+                    <span class="w-8 h-[2px] bg-goldbrown"></span>
+                </div>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-espresso">Terhubung dengan Kaelen Sol</h2>
+                <p class="text-graybrown mt-3 text-base sm:text-lg">
+                    Ikuti keseharian, jadwal live stream, dan karya terbaru di platform berikut.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 reveal">
+                <!-- Discord (Catatan Developer: Ganti atribut href="#" dengan link undangan Discord resmi) -->
+                <a 
+                    href="#" 
+                    class="group flex flex-col items-center justify-center p-7 bg-white/70 border border-graybrown/25 rounded-3xl shadow-soft hover:-translate-y-1.5 hover:border-indigo-500 transition-all duration-300"
+                >
+                    <div class="w-12 h-12 rounded-2xl bg-espresso text-white flex items-center justify-center mb-4 group-hover:bg-indigo-600 transition-colors">
+                        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                        </svg>
+                    </div>
+                    <span class="font-bold text-espresso">Discord</span>
+                    <span class="text-xs text-graybrown mt-1">Segera Hadir</span>
+                </a>
+
+                <!-- YouTube -->
+                <a 
+                    href="https://www.youtube.com/@Kaelen_Sol/featured" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="group flex flex-col items-center justify-center p-7 bg-white/70 border border-graybrown/25 rounded-3xl shadow-soft hover:-translate-y-1.5 hover:border-red-500 transition-all duration-300"
+                >
+                    <div class="w-12 h-12 rounded-2xl bg-espresso text-white flex items-center justify-center mb-4 group-hover:bg-red-600 transition-colors">
+                        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                    </div>
+                    <span class="font-bold text-espresso">YouTube</span>
+                    <span class="text-xs text-graybrown mt-1">@Kaelen_Sol</span>
+                </a>
+
+                <!-- Instagram -->
+                <a 
+                    href="https://www.instagram.com/kaelen_sol/" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="group flex flex-col items-center justify-center p-7 bg-white/70 border border-graybrown/25 rounded-3xl shadow-soft hover:-translate-y-1.5 hover:border-pink-500 transition-all duration-300"
+                >
+                    <div class="w-12 h-12 rounded-2xl bg-espresso text-white flex items-center justify-center mb-4 group-hover:bg-pink-600 transition-colors">
+                        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </div>
+                    <span class="font-bold text-espresso">Instagram</span>
+                    <span class="text-xs text-graybrown mt-1">@kaelen_sol</span>
+                </a>
+
+                <!-- TikTok -->
+                <a 
+                    href="https://www.tiktok.com/@kaelen_sol?lang=id-ID" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="group flex flex-col items-center justify-center p-7 bg-white/70 border border-graybrown/25 rounded-3xl shadow-soft hover:-translate-y-1.5 hover:border-espresso transition-all duration-300"
+                >
+                    <div class="w-12 h-12 rounded-2xl bg-espresso text-white flex items-center justify-center mb-4 group-hover:bg-black transition-colors">
+                        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                        </svg>
+                    </div>
+                    <span class="font-bold text-espresso">TikTok</span>
+                    <span class="text-xs text-graybrown mt-1">@kaelen_sol</span>
+                </a>
+
+                <!-- X (Twitter) -->
+                <a 
+                    href="https://x.com/kaeken_sol" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="group flex flex-col items-center justify-center p-7 bg-white/70 border border-graybrown/25 rounded-3xl shadow-soft hover:-translate-y-1.5 hover:border-espresso transition-all duration-300"
+                >
+                    <div class="w-12 h-12 rounded-2xl bg-espresso text-white flex items-center justify-center mb-4 group-hover:bg-neutral-800 transition-colors">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                    </div>
+                    <span class="font-bold text-espresso">X (Twitter)</span>
+                    <span class="text-xs text-graybrown mt-1">@kaeken_sol</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PANDUAN PENGGEMAR ==================== -->
+    <section id="panduan" class="py-16 sm:py-20 bg-white/35 border-y border-graybrown/20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+            <div class="inline-flex items-center gap-2 text-goldbrown font-semibold text-sm tracking-widest uppercase mb-3">
+                <span class="w-8 h-[2px] bg-goldbrown"></span>
+                <span>Komunitas</span>
+                <span class="w-8 h-[2px] bg-goldbrown"></span>
+            </div>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso">Panduan Penggemar</h2>
+            <p class="text-graybrown mt-3 mb-7 text-base sm:text-lg">Bantu jaga studio Kaelen Sol tetap nyaman, aman, dan menyenangkan untuk semua.</p>
+            <button
+                id="open-guidelines"
+                type="button"
+                class="inline-flex items-center gap-2 bg-espresso hover:bg-espresso/90 text-offwhite font-semibold px-7 py-3.5 rounded-full shadow-soft transition-all duration-300 hover:-translate-y-1"
+                aria-haspopup="dialog"
+                aria-controls="guidelines-dialog"
+            >
+                <span>Baca Fan Guidelines</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5l-1 4 4-1h7a7 7 0 100-14H9a7 7 0 000 14z"></path>
+                </svg>
+            </button>
+        </div>
+
+        <dialog id="guidelines-dialog" class="guidelines-dialog" aria-labelledby="guidelines-title">
+            <div class="guidelines-panel">
+                <div class="guidelines-header">
+                    <div>
+                        <p class="text-goldbrown text-xs font-bold uppercase tracking-[0.2em]">Kaelen Sol • Community</p>
+                        <h2 id="guidelines-title" class="font-serif text-2xl sm:text-3xl font-bold text-espresso mt-1">Fan Guidelines</h2>
+                    </div>
+                    <button id="close-guidelines" type="button" class="guidelines-close" aria-label="Tutup panduan penggemar">&times;</button>
+                </div>
+                <div class="guidelines-content">
+                    <section aria-labelledby="supporter-guidelines-title">
+                        <h3 id="supporter-guidelines-title" class="font-serif text-xl font-bold text-espresso mb-4">1. Etika Interaksi dan Menonton <span class="text-goldbrown">(Supporter Guidelines)</span></h3>
+                        <ul class="guidelines-list">
+                            <li><strong>Jaga privasi talenta (No Doxxing).</strong> Dilarang keras mencari, menyebarkan, atau membahas kehidupan pribadi serta identitas asli di balik karakter Kaelen Sol.</li>
+                            <li><strong>Hindari backseating dan spoiler.</strong> Jangan mendikte cara bermain atau membocorkan alur cerita game, kecuali jika VTuber secara eksplisit meminta bantuan.</li>
+                            <li><strong>Jangan menyebut nama VTuber lain.</strong> Hindari membandingkan atau membicarakan talenta lain di kolom chat, kecuali VTuber yang sedang live menyebutkannya terlebih dahulu.</li>
+                            <li><strong>Fokus pada VTuber (No Chatting in Chat).</strong> Jangan mengobrol sesama penonton di kolom live chat, terutama saat stream belum dimulai atau sedang berlangsung.</li>
+                            <li><strong>Hormati batasan karakter dan talenta.</strong> Hindari komentar yang bersifat melecehkan, memaksa kehendak, atau menyebarkan ujaran kebencian maupun rumor.</li>
+                        </ul>
+                    </section>
+
+                    <section aria-labelledby="derivative-guidelines-title" class="mt-8">
+                        <h3 id="derivative-guidelines-title" class="font-serif text-xl font-bold text-espresso mb-4">2. Aturan Karya Turunan <span class="text-goldbrown">(Fan Art, Klip, dan Merchandise)</span></h3>
+                        <ul class="guidelines-list">
+                            <li><strong>Bukan konten resmi.</strong> Karya penggemar (fan art, cover lagu, atau komik) tidak boleh dibuat seolah-olah merupakan produk atau pengumuman resmi dari VTuber.</li>
+                            <li><strong>Batasan komersial.</strong> Penjualan merchandise buatan penggemar umumnya hanya diizinkan dalam skala kecil atau hobi (doujin), serta dilarang diproduksi massal untuk tujuan bisnis komersial tanpa izin.</li>
+                            <li><strong>Larangan konten sensitif dan merusak citra.</strong> Karya tidak boleh mengandung unsur SARA, politik, ujaran kebencian, atau hal-hal yang dapat merusak reputasi VTuber dan pihak ketiga.</li>
+                            <li><strong>Aturan pembuatan klip (clipping).</strong> Potongan video livestream tidak boleh diedit sedemikian rupa hingga menimbulkan kesalahpahaman, memicu drama, atau mengambil konten berbayar (membership-only).</li>
+                        </ul>
+                    </section>
+                </div>
+                <div class="guidelines-footer">
+                    <p class="text-sm text-graybrown">Terima kasih sudah ikut menjaga komunitas tetap hangat dan saling menghormati.</p>
+                    <button id="guidelines-done" type="button" class="bg-goldbrown hover:bg-amber-700 text-white font-semibold px-6 py-2.5 rounded-full transition-colors">Mengerti</button>
+                </div>
+            </div>
+        </dialog>
+    </section>
+
+    <!-- ==================== BAGIAN 5: DONASI SAWERIA ==================== -->
+    <section id="donasi" class="py-20 sm:py-28 bg-espresso text-offwhite relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="bg-white/5 border border-goldbrown/35 rounded-3xl p-8 sm:p-12 backdrop-blur-sm shadow-2xl">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+                    <!-- Kiri: Ajakan Dukungan -->
+                    <div class="md:col-span-7 space-y-5 text-center md:text-left">
+                        <div class="inline-flex items-center gap-2 text-goldbrown font-semibold text-sm tracking-widest uppercase">
+                            <span class="w-8 h-[2px] bg-goldbrown"></span>
+                            <span>Donasi Saweria</span>
+                        </div>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Dukung Karya Kaelen Sol</h2>
+                        <p class="text-offwhite/85 leading-relaxed text-sm sm:text-base">
+                            Dukunganmu melalui Saweria sangat berarti untuk membantu Kaelen Sol terus berkarya, meningkatkan kualitas siaran, dan tentu saja membeli perlengkapan seni baru!
+                        </p>
+                        <div class="pt-2">
+                            <a 
+                                href="https://saweria.co/kaelensol" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center gap-2.5 bg-goldbrown hover:bg-amber-700 text-white font-semibold px-8 py-3.5 rounded-full shadow-glow-gold transition-all duration-300 hover:-translate-y-1"
+                            >
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                                </svg>
+                                <span>Dukung di Saweria</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Kanan: QR Code Saweria yang dapat diunduh -->
+                    <div class="md:col-span-5 flex flex-col items-center gap-4">
+                        <a
+                            href="https://res.cloudinary.com/qv0dumsh/image/upload/fl_attachment:v1798522715/saweria_kaelen_sol.png"
+                            download="qr-saweria-kaelen-sol.png"
+                            aria-label="Unduh QR Code Saweria Kaelen Sol"
+                            class="block rounded-2xl transition-transform duration-300 hover:scale-105 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-goldbrown"
+                        >
+                            <img
+                                src="https://res.cloudinary.com/qv0dumsh/image/upload/v1798522715/saweria_kaelen_sol.png"
+                                alt="QR Code untuk berdonasi kepada Kaelen Sol melalui Saweria"
+                                class="w-56 h-56 object-contain rounded-2xl border-4 border-goldbrown/50 bg-white p-3 shadow-inner"
+                                loading="lazy"
+                            >
+                        </a>
+                        <a
+                            href="https://res.cloudinary.com/qv0dumsh/image/upload/fl_attachment:v1798522715/saweria_kaelen_sol.png"
+                            download="qr-saweria-kaelen-sol.png"
+                            class="inline-flex items-center gap-2 rounded-full border border-goldbrown/50 px-5 py-2.5 text-sm font-semibold text-offwhite transition-colors hover:bg-goldbrown/20"
+                        >
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1M7 10l5 5 5-5M12 15V3"></path>
+                            </svg>
+                            <span>Unduh QR Code</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-[#2c2625] text-offwhite/80 py-12 border-t border-graybrown/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <!-- Logo & Deskripsi Singkat -->
+                <div class="flex items-center gap-3">
+                    <img 
+                        src="https://res.cloudinary.com/qv0dumsh/image/upload/f_auto,q_auto/logo_kaelen_sol" 
+                        alt="Logo Footer Kaelen Sol" 
+                        class="h-10 w-auto object-contain rounded-lg"
+                        onerror="this.onerror=null; this.src='https://placehold.co/100x40/3B3332/D8D5D8?text=KS';"
+                    >
+                    <div>
+                        <p class="font-serif font-bold text-white text-lg">Kaelen Sol</p>
+                        <p class="text-xs text-graybrown">VTuber Indonesia • Mahasiswa Seniman</p>
+                    </div>
+                </div>
+
+                <!-- Tautan Cepat -->
+                <div class="flex flex-wrap justify-center gap-6 text-sm">
+                    <a href="#profil" class="hover:text-goldbrown transition-colors">Profil</a>
+                    <a href="#karakter" class="hover:text-goldbrown transition-colors">Karakter</a>
+                    <a href="#konten" class="hover:text-goldbrown transition-colors">Konten</a>
+                    <a href="#sosial" class="hover:text-goldbrown transition-colors">Sosial</a>
+                    <a href="#donasi" class="hover:text-goldbrown transition-colors">Donasi</a>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-8 border-t border-white/10 text-center text-xs text-graybrown">
+                <p>&copy; <span id="tahun-copyright">2026</span> Kaelen Sol. Seluruh hak cipta dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT INTERAKSI ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Update tahun hak cipta secara otomatis
+            const tahunEl = document.getElementById('tahun-copyright');
+            if (tahunEl) {
+                tahunEl.textContent = new Date().getFullYear();
+            }
+
+            // 2. Toggle Menu Mobile
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (menuBtn && mobileMenu) {
+                menuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+                // Tutup menu mobile setelah tautan diklik
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+
+            // 3. Kontrol popup Fan Guidelines
+            const guidelinesDialog = document.getElementById('guidelines-dialog');
+            const openGuidelines = document.getElementById('open-guidelines');
+            const closeGuidelines = document.getElementById('close-guidelines');
+            const doneGuidelines = document.getElementById('guidelines-done');
+            if (guidelinesDialog && openGuidelines) {
+                openGuidelines.addEventListener('click', () => guidelinesDialog.showModal());
+                [closeGuidelines, doneGuidelines].forEach(button => {
+                    button?.addEventListener('click', () => guidelinesDialog.close());
+                });
+                guidelinesDialog.addEventListener('click', event => {
+                    if (event.target === guidelinesDialog) guidelinesDialog.close();
+                });
+            }
+
+            // 4. Animasi fade-in saat elemen masuk ke viewport
+            const reveals = document.querySelectorAll('.reveal');
+            const motionItems = document.querySelectorAll(
+                '.glass-nav a, section h1, section h2, section h3, section p, section img, section a, section button, section li, footer a, footer img'
+            );
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('active');
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -32px 0px'
+                });
+
+                reveals.forEach(el => observer.observe(el));
+                motionItems.forEach((el, index) => {
+                    el.classList.add('motion-item');
+                    el.style.setProperty('--motion-delay', `${(index % 4) * 70}ms`);
+                    observer.observe(el);
+                });
+            } else {
+                reveals.forEach(el => el.classList.add('active'));
+            }
+        });
+    </script>
+</body>
+</html>
